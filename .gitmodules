@@ -42,3 +42,11 @@
 	path = custom_addons/ps_helpdesk_management
 	url = git@github.com:patsoft-dev/ps_helpdesk_management.git
 	branch = main
+[submodule "custom_addons/odoo_extra"]
+	path = custom_addons/odoo_extra
+	url = git@github.com:patsoft-dev/odoo_extra.git
+	branch = main
+[submodule "custom_addons/ps_business_trip"]
+	path = custom_addons/ps_business_trip
+	url = git@github.com:patsoft-dev/ps_business_trip.git
+	branch = main
