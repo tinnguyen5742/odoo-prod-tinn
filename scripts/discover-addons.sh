@@ -49,7 +49,10 @@ case "$cmd" in
     ;;
 esac
 
-mapfile -t MODULE_DIRS < <(find "$ROOT" -type f -name '__manifest__.py' -not -path '*/.git/*' -printf '%h\n')
+MODULE_DIRS=()
+while IFS= read -r manifest; do
+  MODULE_DIRS+=("$(dirname "$manifest")")
+done < <(find "$ROOT" -type f -name '__manifest__.py' -not -path '*/.git/*')
 
 cmd_modules() {
   local dir
@@ -96,7 +99,9 @@ cmd_flatten() {
   if [ "${#MODULE_DIRS[@]}" -eq 0 ]; then
     return 0
   fi
-  mapfile -t ordered < <(
+  while IFS= read -r dir; do
+    ordered+=("$dir")
+  done < <(
     for dir in "${MODULE_DIRS[@]}"; do
       printf '%d\t%s\n' "${#dir}" "$dir"
     done | LC_ALL=C sort -nr -k1,1 | cut -f2-
